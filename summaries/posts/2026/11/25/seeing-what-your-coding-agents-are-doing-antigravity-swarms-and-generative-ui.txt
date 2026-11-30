@@ -1,0 +1,27 @@
+This article explores advanced methods for improving the observability of AI coding agents, specifically addressing the challenges developers face when tasks grow beyond simple, linear edits. The author argues that traditional terminal-based logs are insufficient for complex, multi-agent operations and proposes two primary solutions available within the **Google Antigravity** platform: the **Swarm UI** and the **`/generative_ui`** command.
+
+### The Problem: Scaling Observability
+The author notes that while scrolling through raw terminal streams of diffs and tool calls is effective for minor fixes, it fails when tasks involve multiple parallel processes, long-running migrations, or multi-agent team coordination. To address this, the author highlights two features that transform agent interactions into visual, actionable data.
+
+### 1. Swarm UI: Managing Multi-Agent Teams
+The `/swarm` command allows users to turn their AI conversation into a coordinator that manages a team of worker agents.
+*   **Workflow:** The coordinator distributes tasks across independent files or tracks, spawns specific worker agents, and employs a `@verifier` to ensure quality.
+*   **Interface Components:**
+    *   **Overview:** Provides a high-level summary of goals, thread progress, and a timeline of visual output.
+    *   **Board:** A chronological log of conversations, briefs, and hand-offs.
+    *   **Members:** A status dashboard for tracking whether agents are active, standing by, or retired.
+    *   **Graph (Hive View):** The author's preferred tool for visualizing dependencies. It uses a hexagon-based layout to show task status and allows users to "time-travel" by scrubbing through the swarm’s history to see how decisions were reached.
+
+### 2. Generative UI: Custom Interactive Visualizations
+The `/generative_ui` slash command empowers agents to generate custom, interactive HTML widgets directly within the chat interface, bypassing the need for separate, maintained web apps.
+*   **Technical Implementation:** Widgets are built as self-contained HTML/Tailwind CSS artifacts, rendered in sandboxed iframes. These tools can either be requested by the user or triggered automatically by the agent.
+*   **Use Cases:** The author provides six examples demonstrating the versatility of this feature:
+    *   **Progress Monitors:** Tracking hundreds of integration tests in real-time.
+    *   **Batch Test Runners:** Creating interactive dashboards to verify multiple code scripts against APIs.
+    *   **Long-Running Backfills:** Monitoring database tasks (e.g., Firestore) via live polling.
+    *   **Cost Analysis:** Generating interactive stacked area charts to visualize LLM API spend over time.
+    *   **Developer Mini-Tools:** Designing "throwaway" tools for specific tasks, such as exploring font specimens for hardware displays.
+    *   **Architecture Mapping:** Visualizing system workflows and data storage to clarify understanding of complex codebases.
+
+### Conclusion
+The author concludes that visual observability is essential for modern AI-assisted development. By shifting away from "walls of text" toward tailored visual interfaces, developers can better monitor complex agent behaviors. Whether through the structured coordination of a Swarm or the flexibility of custom Generative UI widgets, these tools allow developers to maintain oversight, debug efficiently, and gain insights into their automated workflows without the friction of traditional monitoring logs.

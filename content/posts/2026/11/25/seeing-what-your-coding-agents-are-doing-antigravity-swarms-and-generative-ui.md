@@ -11,9 +11,9 @@ tags:
   - visualization
   - developer-tools
 similar:
-  - "posts/2026/11/23/reviving-my-sci-fi-story-agent-with-consistent-characters-and-narrative.md"
-  - "posts/2026/11/02/automating-monday-morning-sdk-updates-with-antigravity.md"
+  - "posts/2026/07/24/antigravity-brain-visualizer-now-with-a-contextual-smart-chat.md"
   - "posts/2026/06/11/antigravity-brain-visualizer.md"
+  - "posts/2025/08/01/visualizing-adk-multiagent-systems.md"
 ---
 
 Yesterday at the Google office, my colleague [Maud Nalpas](https://www.linkedin.com/in/maudnalpas/) and I co-organized an AI-focused meetup bringing together the [Duchess France](https://www.duchess-france.fr/) community (led by [Mathilde Rigabert](https://www.linkedin.com/in/mathildelemee/)) and the [Dev With AI](https://devw.ai/) community (led by [Greg Lhotellier](https://www.linkedin.com/in/greg-lhotellier/), with an active [Slack community](https://join.slack.com/t/devwithai/shared_invite/zt-4bel62evm-TZDaovKdjOBIZDTR~w46xA) you can join).

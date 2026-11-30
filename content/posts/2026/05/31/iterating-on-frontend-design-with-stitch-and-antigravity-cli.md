@@ -13,6 +13,7 @@ tags:
 
 similar:
   - "posts/2017/08/07/cloud-shell-and-its-orion-based-text-editor-to-develop-in-the-cloud.md"
+  - "posts/2026/11/25/seeing-what-your-coding-agents-are-doing-antigravity-swarms-and-generative-ui.md"
 description: "Overhaul a web application's frontend UI rapidly with Google Stitch and Antigravity CLI, bridging the gap between backend logic and modern design."
 ---
 

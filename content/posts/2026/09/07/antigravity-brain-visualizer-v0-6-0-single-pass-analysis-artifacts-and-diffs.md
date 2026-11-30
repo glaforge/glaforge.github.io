@@ -16,7 +16,7 @@ description: "Upgrading the Antigravity Brain Visualizer to v0.6.0 with single-p
 similar:
   - "posts/2026/06/11/antigravity-brain-visualizer.md"
   - "posts/2026/07/24/antigravity-brain-visualizer-now-with-a-contextual-smart-chat.md"
-  - "posts/2026/09/23/running-local-gemma-models-with-litert-and-antigravity-java-sdk.md"
+  - "posts/2026/11/25/seeing-what-your-coding-agents-are-doing-antigravity-swarms-and-generative-ui.md"
 ---
 
 In July, I wrote about adding an [interactive session assistant]({{< ref "/posts/2026/07/24/antigravity-brain-visualizer-now-with-a-contextual-smart-chat" >}})

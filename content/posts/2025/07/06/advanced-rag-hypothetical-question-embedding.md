@@ -13,7 +13,7 @@ tags:
 similar:
   - "posts/2025/07/14/advanced-rag-using-gemini-and-long-context-for-indexing-rich-documents.md"
   - "posts/2025/02/25/advanced-rag-sentence-window-retrieval.md"
-  - "posts/2024/12/02/semantic-code-search-for-programming-idioms-with-langchain4j-and-vertex-ai-embedding-models.md"
+  - "posts/2026/11/30/reranking-rag-results-with-gemini-decision-1-and-langchain4j.md"
 description: "Explore Hypothetical Question Embedding, an advanced RAG technique that compares user queries to LLM-generated questions for better Q&A retrieval."
 ---
 

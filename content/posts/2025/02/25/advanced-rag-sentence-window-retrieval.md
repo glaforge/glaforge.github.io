@@ -12,7 +12,7 @@ tags:
 similar:
   - "posts/2025/07/06/advanced-rag-hypothetical-question-embedding.md"
   - "posts/2025/07/14/advanced-rag-using-gemini-and-long-context-for-indexing-rich-documents.md"
-  - "posts/2024/05/28/grounding-gemini-with-web-search-in-langchain4j.md"
+  - "posts/2026/11/30/reranking-rag-results-with-gemini-decision-1-and-langchain4j.md"
 description: "Discover how Sentence Window Retrieval optimizes RAG performance by addressing common chunking issues and improving context for LLMs."
 ---
 

@@ -11,8 +11,8 @@ tags:
   - java
 similar:
   - "posts/2026/11/13/multimodal-decisions-with-gemini-decision-1-and-the-interactions-java-sdk.md"
-  - "posts/2026/09/24/multimodal-decision-models-with-diffusiongemma-jev-and-langchain4j.md"
-  - "posts/2026/02/10/advanced-rag-understanding-reciprocal-rank-fusion-in-hybrid-search.md"
+  - "posts/2025/07/14/advanced-rag-using-gemini-and-long-context-for-indexing-rich-documents.md"
+  - "posts/2024/09/05/new-gemini-model-in-langchain4j.md"
 ---
 
 In [Retrieval Augmented Generation]({{< ref "/tags/retrieval-augmented-generation" >}}) pipelines, vector similarity tends to favor chunks with vocabulary similar to the search query.
