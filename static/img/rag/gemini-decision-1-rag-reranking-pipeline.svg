@@ -18,7 +18,7 @@
   <rect width="1080" height="420" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
 
   <!-- Header -->
-  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a">Two-Stage RAG Reranking with Gemini Decision 1 &amp; LangChain4j</text>
+  <text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a">Three-Stage RAG Reranking with Gemini Decision 1 &amp; LangChain4j</text>
   <text x="28" y="54" font-size="12" fill="#475569">DefaultRetrievalAugmentor · ReciprocalRankFuser · DecisionScoringModel · ReRankingContentAggregator</text>
 
   <!-- COLUMN 1: USER QUERY (x=24, w=132) -->

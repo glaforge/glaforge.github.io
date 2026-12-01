@@ -43,7 +43,7 @@ In a two-stage RAG pipeline, a reranker inspects the query and each candidate ch
 Instead of prompting an autoregressive LLM to grade chunks one by one or emit JSON scores, `gemini-decision-1` evaluates up to 20 chunks per request as parallel yes/no (`noul`) questions in a single forward pass. 
 It emits zero output tokens, returns calibrated probabilities between `0.01` and `0.99`, and is billed at \$0.10 per 1M input tokens.
 
-![Two-stage RAG reranking pipeline with Gemini Decision 1 and LangChain4j](/img/rag/gemini-decision-1-rag-reranking-pipeline.svg)
+![Three-stage RAG reranking pipeline with Gemini Decision 1 and LangChain4j](/img/rag/gemini-decision-1-rag-reranking-pipeline.svg)
 
 ## Wiring `gemini-decision-1` into a LangChain4j RAG Pipeline
 
