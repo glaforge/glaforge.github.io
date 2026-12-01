@@ -1,0 +1,17 @@
+{{- $byDay := newScratch -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- $dir := strings.TrimPrefix "/" (path.Dir .Path) -}}
+  {{- if findRE `^posts/\d{4}/\d{2}/\d{2}$` $dir -}}
+    {{- $list := $byDay.Get $dir | default slice -}}
+    {{- $byDay.Set $dir ($list | append .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $dir, $pages := $byDay.Values -}}
+  {{- if eq (len $pages) 1 -}}
+    {{- $page := index $pages 0 -}}
+    {{- $html := partial "day-redirect-page.html" $page -}}
+    {{- $targetPath := printf "%s/index.html" $dir -}}
+    {{- (resources.FromString $targetPath $html).Publish -}}
+  {{- end -}}
+{{- end -}}

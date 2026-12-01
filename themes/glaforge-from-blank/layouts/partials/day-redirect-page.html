@@ -1,0 +1,39 @@
+{{- $target := .Permalink -}}
+{{- $desc := .Site.Params.description -}}
+{{- if .Description -}}
+  {{- $desc = .Description -}}
+{{- else if .IsPage -}}
+  {{- $desc = .Summary | plainify | truncate 160 -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en-us" }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ .Params.canonical | default $target }}">
+  {{- with .OutputFormats.Get "markDown" }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }} (Markdown)">
+  {{- end }}
+  <meta name="description" content="{{ $desc }}">
+  {{- if .Params.image }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ .Params.image | absURL }}">
+  <meta property="og:image" content="{{ .Params.image | absURL }}">
+  {{- else }}
+  <meta name="twitter:card" content="summary">
+  {{- end }}
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:site" content="@glaforge">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{ $target }}">
+  <meta http-equiv="refresh" content="0; url={{ $target }}">
+  <script>window.location.replace({{ $target }} + window.location.search + window.location.hash);</script>
+</head>
+<body>
+  <p>Redirecting to <a href="{{ $target }}">{{ .Title }}</a>&hellip;</p>
+</body>
+</html>
