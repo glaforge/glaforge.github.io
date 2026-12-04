@@ -17,8 +17,8 @@ tags:
   - micronaut
 similar:
   - "posts/2025/01/06/analyzing-trends-and-topics-from-blueskys-firehose-with-generative-ai.md"
-  - "posts/2026/11/30/reranking-rag-results-with-gemini-decision-1-and-langchain4j.md"
-  - "posts/2026/11/25/seeing-what-your-coding-agents-are-doing-antigravity-swarms-and-generative-ui.md"
+  - "posts/2026/11/23/reviving-my-sci-fi-story-agent-with-consistent-characters-and-narrative.md"
+  - "posts/2026/01/30/a-javelit-frontend-for-the-deep-research-agent.md"
 ---
 
 Almost two years ago, I wrote an article on [analyzing trends and topics from 🦋 Bluesky's Firehose with generative AI]({{< ref "/posts/2025/01/06/analyzing-trends-and-topics-from-blueskys-firehose-with-generative-ai.md" >}}).

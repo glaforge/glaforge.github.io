@@ -1,0 +1,32 @@
+This article details the technical evolution and architectural overhaul of the author’s Bluesky trend analysis project. Originally a simple "one-shot" local script, the project has been transformed into a sophisticated, real-time, cloud-hosted dashboard capable of processing high-volume social media streams.
+
+### **Architectural Shift: From Batch to Real-Time**
+The original 2025 prototype relied on a static batch process that terminated after analyzing a snapshot of posts. The revived version is a continuous streaming application built with **Micronaut 5** and **Java 25**, deployed on **Google Cloud Run**. 
+*   **Continuous Pipeline:** It maintains a persistent connection to the Bluesky Jetstream WebSocket, processing rolling windows of 4,000 posts.
+*   **Live Updates:** The system delivers data to users via **Server-Sent Events (SSE)**, with automated "idle standby" mode to optimize costs when no users are connected.
+
+### **The AI Model Pipeline**
+The project uses a three-tier Gemini model architecture to handle the complexities of social media data:
+1.  **`gemini-decision-1` (The Gatekeeper):** Acts as a low-cost, high-speed filter. It screens for NSFW content, removes spam, and performs language identification, reassigning posts to the correct language stream if they were mislabeled by users.
+2.  **`gemini-embedding-001`:** Utilizes 256-dimension Matryoshka embeddings to map posts into a shared multilingual space, allowing for cross-language analysis.
+3.  **`gemini-4-hydrogen`:** Generates concise topic labels and classifies the "mood" of clusters (e.g., *Breaking, Heated, Playful*).
+
+### **Algorithmic Breakthroughs**
+A major technical challenge was the speed of DBSCAN clustering, which historically took several seconds for large datasets. Using the `/boost` command with Gemini 4 Neon, the author implemented an optimized version of the algorithm, achieving a **40×–60× speedup** (down to ~20ms per pass). 
+*   **Key Optimizations:** The author utilized **Cauchy–Schwarz pruning** to discard non-matches before performing full distance calculations and implemented **isotropic mean-centering** to solve "embedding anisotropy"—a common issue where unrelated posts clump into a single giant bubble due to language-specific biases.
+
+### **Interactive Visualizations**
+The dashboard now provides six distinct D3.js-powered views, offering users different ways to explore the data:
+*   **Bubbles:** A persistent circle-packed chart with configurable encodings (Volume, Trend, Diversity, Tightness, Mood).
+*   **Cross-Language Bridges:** Visualizes shared global topics between languages (e.g., English and French) using gradient ribbons.
+*   **Semantic Galaxy:** A 2D PCA projection of the topic space with topographic density contours.
+*   **Streamgraph & Rank Bump:** Tracks topic trajectories over time.
+*   **Heartbeat Waves:** A "joyplot" visualizing the "burstiness" of stories (differentiating breaking news from steady chatter).
+*   **Momentum Quadrant:** Categorizes topics based on their growth rate and age, identifying what is viral, sustained, or cooling down.
+
+### **Development Methodology**
+The author credits two specific AI-driven workflows for the project's success:
+*   **`/swarm`:** Used to parallelize the development of the frontend and backend, allowing multiple AI agents to work concurrently on distinct tasks.
+*   **`/boost`:** Enabled deep strategic planning for the clustering algorithm, facilitating the transition to an exact, high-performance implementation.
+
+The project is live at [bsky-topics.cloud.run](https://bsky-topics.cloud.run/), with the full open-source codebase available on GitHub.
