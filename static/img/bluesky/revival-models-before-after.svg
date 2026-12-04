@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="100%" height="auto" style="max-width: 100%; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1100" height="440" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="28" y="36" font-size="19" font-weight="700" fill="#0f172a">AI Model Stack: Before (2 Models) vs. After (3 Specialized Gemini Models)</text>
+  <text x="28" y="56" font-size="12.5" fill="#475569">Adding a dedicated decision model up front cleans the stream before vectors or summaries are ever computed</text>
+
+  <!-- ================= BEFORE ROW ================= -->
+  <rect x="24" y="76" width="1052" height="148" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <rect x="40" y="90" width="176" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="128" y="106" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">BEFORE · 2025 (2 MODELS)</text>
+  <text x="230" y="106" font-size="11.5" fill="#64748b">Vertex AI · No pre-filtering · Unlabeled noise and mislabeled posts enter embeddings</text>
+
+  <!-- Before Slot 1: Missing filter -->
+  <rect x="40" y="128" width="290" height="80" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="5 4" />
+  <text x="185" y="152" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="middle">No Pre-Embedding Filter</text>
+  <text x="185" y="171" font-size="11" fill="#7f1d1d" text-anchor="middle">NSFW spam &amp; wrong-language posts</text>
+  <text x="185" y="187" font-size="11" fill="#7f1d1d" text-anchor="middle">passed straight into clustering</text>
+
+  <line x1="330" y1="168" x2="380" y2="168" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <!-- Before Slot 2: text-embedding-005 -->
+  <rect x="386" y="128" width="310" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="402" y="150" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.04em">EMBEDDING MODEL</text>
+  <text x="402" y="170" font-size="14" font-weight="700" fill="#0f172a">text-embedding-005</text>
+  <text x="402" y="191" font-size="11" fill="#475569">128 dimensions · English-focused · Vertex AI</text>
+
+  <line x1="696" y1="168" x2="746" y2="168" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <!-- Before Slot 3: gemini-1.5-flash-002 -->
+  <rect x="752" y="128" width="306" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="768" y="150" font-size="10.5" font-weight="700" fill="#64748b" letter-spacing="0.04em">SUMMARIZATION MODEL</text>
+  <text x="768" y="170" font-size="14" font-weight="700" fill="#0f172a">gemini-1.5-flash-002</text>
+  <text x="768" y="191" font-size="11" fill="#475569">Short cluster title only · max 25 output tokens</text>
+
+  <!-- ================= AFTER ROW ================= -->
+  <rect x="24" y="242" width="1052" height="174" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#card-shadow)" />
+  <rect x="40" y="256" width="196" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="138" y="272" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">AFTER · 2026 (3 MODELS)</text>
+  <text x="250" y="272" font-size="11.5" fill="#334155">Gemini API via LangChain4j · Purpose-built model for each stage of the pipeline</text>
+
+  <!-- After Slot 1: gemini-decision-1 -->
+  <rect x="40" y="294" width="306" height="106" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text x="56" y="314" font-size="10.5" font-weight="700" fill="#b45309" letter-spacing="0.04em">1 · DECISION &amp; ROUTING MODEL</text>
+  <text x="56" y="335" font-size="14.5" font-weight="700" fill="#78350f">gemini-decision-1</text>
+  <text x="56" y="355" font-size="11" fill="#334155">• Up to 50 posts / request (lang + NSFW)</text>
+  <text x="56" y="371" font-size="11" fill="#334155">• Reassigns mislabeled posts (EN ↔ FR)</text>
+  <text x="56" y="388" font-size="10.5" font-weight="700" fill="#92400e">0 output tokens · $0.10 / 1M input</text>
+
+  <line x1="346" y1="347" x2="380" y2="347" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)" />
+
+  <!-- After Slot 2: gemini-embedding-001 -->
+  <rect x="386" y="294" width="310" height="106" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+  <text x="402" y="314" font-size="10.5" font-weight="700" fill="#047857" letter-spacing="0.04em">2 · MULTILINGUAL EMBEDDING</text>
+  <text x="402" y="335" font-size="14.5" font-weight="700" fill="#065f46">gemini-embedding-001</text>
+  <text x="402" y="355" font-size="11" fill="#334155">• 256-dim Matryoshka (CLUSTERING task)</text>
+  <text x="402" y="371" font-size="11" fill="#334155">• Shared multilingual space for Bridges</text>
+  <text x="402" y="388" font-size="10.5" font-weight="700" fill="#047857">Embedded once · $0.15 / 1M input</text>
+
+  <line x1="696" y1="347" x2="746" y2="347" stroke="#059669" stroke-width="2" marker-end="url(#arrow-emerald)" />
+
+  <!-- After Slot 3: gemini-4-hydrogen -->
+  <rect x="752" y="294" width="306" height="106" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.8" />
+  <text x="768" y="314" font-size="10.5" font-weight="700" fill="#6d28d9" letter-spacing="0.04em">3 · TOPIC &amp; MOOD SUMMARIZER</text>
+  <text x="768" y="335" font-size="14.5" font-weight="700" fill="#4c1d95">gemini-4-hydrogen</text>
+  <text x="768" y="355" font-size="11" fill="#334155">• Concise topic label + inline mood tag</text>
+  <text x="768" y="371" font-size="11" fill="#334155">• Top 50 centroid-nearest posts / cluster</text>
+  <text x="768" y="388" font-size="10.5" font-weight="700" fill="#6d28d9">Low thinking · Cached across refreshes</text>
+</svg>

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="100%" height="auto" style="max-width: 100%; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#64748b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1100" height="540" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Title -->
+  <text x="28" y="36" font-size="19" font-weight="700" fill="#0f172a">Architecture Evolution: One-Shot Batch Script → Real-Time Cloud Run Streamer</text>
+  <text x="28" y="56" font-size="12.5" fill="#475569">From a local CLI accumulator generating one static file to a hosted multi-language streaming web app</text>
+
+  <!-- ================= BEFORE SECTION ================= -->
+  <rect x="24" y="76" width="1052" height="156" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#card-shadow)" />
+  <rect x="38" y="88" width="198" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+  <text x="137" y="104" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">BEFORE · 2025 LOCAL BATCH</text>
+  <text x="250" y="104" font-size="11.5" fill="#64748b">Single language · Manual CLI run · Static output file</text>
+
+  <!-- Step B1 -->
+  <rect x="40" y="124" width="176" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="128" y="148" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Bluesky Jetstream</text>
+  <text x="128" y="167" font-size="11" fill="#475569" text-anchor="middle">Connect via WebSocket</text>
+  <text x="128" y="183" font-size="11" fill="#475569" text-anchor="middle">Accumulate 10k posts</text>
+  <text x="128" y="201" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">Trusts raw lang tag</text>
+
+  <line x1="216" y1="169" x2="244" y2="169" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <!-- Step B2 -->
+  <rect x="248" y="124" width="176" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="336" y="148" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Batch Embeddings</text>
+  <text x="336" y="167" font-size="11" fill="#475569" text-anchor="middle">One-time pass over</text>
+  <text x="336" y="183" font-size="11" fill="#475569" text-anchor="middle">all collected posts</text>
+  <text x="336" y="201" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">128-dim vectors</text>
+
+  <line x1="424" y1="169" x2="452" y2="169" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <!-- Step B3 -->
+  <rect x="456" y="124" width="186" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="549" y="148" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Single-Thread DBSCAN</text>
+  <text x="549" y="167" font-size="11" fill="#475569" text-anchor="middle">Apache Commons Math</text>
+  <text x="549" y="183" font-size="11" fill="#475569" text-anchor="middle">Brute-force O(N²)</text>
+  <text x="549" y="201" font-size="10.5" font-weight="600" fill="#b91c1c" text-anchor="middle">~1.1–1.6s at 4k posts</text>
+
+  <line x1="642" y1="169" x2="670" y2="169" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <!-- Step B4 -->
+  <rect x="674" y="124" width="176" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="762" y="148" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Summarize Once</text>
+  <text x="762" y="167" font-size="11" fill="#475569" text-anchor="middle">Short topic label</text>
+  <text x="762" y="183" font-size="11" fill="#475569" text-anchor="middle">per cluster</text>
+  <text x="762" y="201" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">Writes static JS file</text>
+
+  <line x1="850" y1="169" x2="878" y2="169" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)" />
+
+  <!-- Step B5 -->
+  <rect x="882" y="124" width="176" height="90" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="970" y="148" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">Static Bubble Chart</text>
+  <text x="970" y="167" font-size="11" fill="#475569" text-anchor="middle">Single local HTML page</text>
+  <text x="970" y="183" font-size="11" fill="#475569" text-anchor="middle">One frozen snapshot</text>
+  <text x="970" y="201" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">No live updates</text>
+
+  <!-- ================= AFTER SECTION ================= -->
+  <rect x="24" y="250" width="1052" height="266" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6" filter="url(#card-shadow)" />
+  <rect x="38" y="264" width="256" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+  <text x="166" y="280" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">AFTER · 2026 CLOUD RUN REAL-TIME APP</text>
+  <text x="308" y="280" font-size="11.5" fill="#334155">Micronaut 5 + Java 25 · Parallel EN &amp; FR streams · $0 idle standby · Live SSE</text>
+
+  <!-- Step A1: Jetstream + Sliding Window -->
+  <rect x="40" y="302" width="174" height="114" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="127" y="324" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Continuous Jetstream</text>
+  <text x="127" y="342" font-size="11" fill="#334155" text-anchor="middle">Cursor-resumed stream</text>
+  <text x="127" y="358" font-size="11" fill="#334155" text-anchor="middle">4,000-post rolling</text>
+  <text x="127" y="374" font-size="11" fill="#334155" text-anchor="middle">window per language</text>
+  <rect x="58" y="386" width="138" height="20" rx="4" fill="#dbeafe" />
+  <text x="127" y="400" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">EN · FR (+ live toggle)</text>
+
+  <line x1="214" y1="359" x2="238" y2="359" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+
+  <!-- Step A2: Decision Gate -->
+  <rect x="242" y="302" width="188" height="114" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+  <text x="336" y="324" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">Decision Model Gate</text>
+  <text x="336" y="342" font-size="11" fill="#334155" text-anchor="middle">Batches of 50 posts</text>
+  <text x="336" y="358" font-size="11" fill="#334155" text-anchor="middle">• Drops NSFW / spam</text>
+  <text x="336" y="374" font-size="11" fill="#334155" text-anchor="middle">• Reassigns mislabeled</text>
+  <text x="336" y="389" font-size="11" fill="#334155" text-anchor="middle">  language posts</text>
+  <text x="336" y="407" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">gemini-decision-1</text>
+
+  <line x1="430" y1="359" x2="454" y2="359" stroke="#059669" stroke-width="1.8" marker-end="url(#arrow-emerald)" />
+
+  <!-- Step A3: Embeddings + Fast DBSCAN -->
+  <rect x="458" y="302" width="194" height="114" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+  <text x="555" y="324" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">Embed &amp; Fast DBSCAN</text>
+  <text x="555" y="342" font-size="11" fill="#334155" text-anchor="middle">256-dim vectors (once)</text>
+  <text x="555" y="358" font-size="11" fill="#334155" text-anchor="middle">Mean-centered + exact</text>
+  <text x="555" y="374" font-size="11" fill="#334155" text-anchor="middle">12-axis PCA pruning</text>
+  <rect x="476" y="386" width="158" height="20" rx="4" fill="#d1fae5" />
+  <text x="555" y="400" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">~19–28 ms (50×+ faster)</text>
+
+  <line x1="652" y1="359" x2="676" y2="359" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+
+  <!-- Step A4: Persistent Tracking + Summarization -->
+  <rect x="680" y="302" width="182" height="114" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="771" y="324" font-size="12.5" font-weight="700" fill="#5b21b6" text-anchor="middle">Track &amp; Summarize</text>
+  <text x="771" y="342" font-size="11" fill="#334155" text-anchor="middle">Persistent topic IDs</text>
+  <text x="771" y="358" font-size="11" fill="#334155" text-anchor="middle">Labels + mood tags</text>
+  <text x="771" y="374" font-size="11" fill="#334155" text-anchor="middle">Diversity, tightness,</text>
+  <text x="771" y="390" font-size="11" fill="#334155" text-anchor="middle">2D PCA &amp; 60-step history</text>
+  <text x="771" y="407" font-size="10" font-weight="700" fill="#6d28d9" text-anchor="middle">Cached until churn</text>
+
+  <line x1="862" y1="359" x2="886" y2="359" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+
+  <!-- Step A5: 6 Live D3 Views -->
+  <rect x="890" y="302" width="168" height="114" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+  <text x="974" y="324" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">6 Live D3.js Views</text>
+  <text x="974" y="343" font-size="10.8" fill="#334155" text-anchor="middle">• Bubbles (5 modes)</text>
+  <text x="974" y="358" font-size="10.8" fill="#334155" text-anchor="middle">• Cross-Lang Bridges</text>
+  <text x="974" y="373" font-size="10.8" fill="#334155" text-anchor="middle">• Semantic Galaxy</text>
+  <text x="974" y="388" font-size="10.8" fill="#334155" text-anchor="middle">• Stream &amp; Bump</text>
+  <text x="974" y="403" font-size="10.8" fill="#334155" text-anchor="middle">• Heartbeat &amp; Quadrant</text>
+
+  <!-- Bottom operational bar inside AFTER -->
+  <rect x="40" y="436" width="320" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3" />
+  <text x="200" y="458" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">$0/hr Idle Standby &amp; Lazy Wake</text>
+  <text x="200" y="476" font-size="10.5" fill="#475569" text-anchor="middle">No active viewers → buffers raw posts for free</text>
+  <text x="200" y="490" font-size="10.5" fill="#475569" text-anchor="middle">Viewer arrives → batch-filters &amp; embeds on demand</text>
+
+  <rect x="380" y="436" width="326" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3" />
+  <text x="543" y="458" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Cloud Run + Cloud Storage Persistence</text>
+  <text x="543" y="476" font-size="10.5" fill="#475569" text-anchor="middle">Dockerfile-free fat JAR · Health probes</text>
+  <text x="543" y="490" font-size="10.5" fill="#475569" text-anchor="middle">Live settings &amp; rolling state survive restarts</text>
+
+  <rect x="726" y="436" width="332" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3" />
+  <text x="892" y="458" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Real-Time SSE &amp; Protected Admin Console</text>
+  <text x="892" y="476" font-size="10.5" fill="#475569" text-anchor="middle">Server-Sent Events push snapshots every ~30s</text>
+  <text x="892" y="490" font-size="10.5" fill="#475569" text-anchor="middle">Live tuning for clustering, filters &amp; cost tracking</text>
+</svg>
