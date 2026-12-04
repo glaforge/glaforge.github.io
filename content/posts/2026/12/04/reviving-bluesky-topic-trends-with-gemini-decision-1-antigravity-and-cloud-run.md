@@ -5,6 +5,7 @@ date: 2026-12-04T12:45:00+01:00
 image: /img/bluesky/revival-banner.jpg
 tags:
   - bluesky
+  - decision-models
   - gemini
   - generative-ai
   - antigravity

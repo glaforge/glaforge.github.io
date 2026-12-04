@@ -4,6 +4,7 @@ description: "How to use Google's gemini-decision-1 model with LangChain4j's Dec
 date: 2026-11-30T12:45:00+01:00
 image: /img/rag/reranking-rag-gemini-decision-1-langchain4j.jpg
 tags:
+  - decision-models
   - retrieval-augmented-generation
   - langchain4j
   - gemini

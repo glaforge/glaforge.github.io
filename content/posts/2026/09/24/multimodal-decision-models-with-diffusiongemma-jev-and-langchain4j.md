@@ -3,6 +3,7 @@ title: "Multimodal Decision Models: From DiffusionGemma and Jev to LangChain4j"
 description: "How I adapted Matt Mastracci's djev and Daniel Lee's Cloud Run deployment to run multimodal visual classification on Blackwell GPUs, and proposed multimodal extensions to LangChain4j's StructuredDecisionModel."
 date: 2026-09-24T17:45:00+02:00
 tags:
+- decision-models
 - generative-ai
 - gemma
 - langchain4j

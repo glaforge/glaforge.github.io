@@ -4,6 +4,7 @@ description: "Using Google DeepMind's new Gemini Decision 1 model and the Gemini
 date: 2026-11-13T10:15:00+01:00
 image: /img/gemini/interactions/gemini-decision-1-java-sdk.jpg
 tags:
+  - decision-models
   - generative-ai
   - gemini
   - gemini-interactions-api
