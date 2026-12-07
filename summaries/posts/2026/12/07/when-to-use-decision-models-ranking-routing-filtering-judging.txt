@@ -1,0 +1,25 @@
+This article explores the practical utility of the `gemini-decision-1` model, arguing that it is superior to standard generative LLMs for tasks that require specific, structured verdicts rather than creative content generation. The author details his experience applying this model to four distinct projects: a cat classifier, a sci-fi story agent, a RAG (Retrieval-Augmented Generation) pipeline, and a social media analysis tool.
+
+### Core Argument: Decisions vs. Generation
+The author posits that while generative LLMs are optimized for producing tokens (which is expensive and slow for simple tasks), `gemini-decision-1` is built for **decisions**. By utilizing three primitives—`noul` (yes/no), `choice` (categorical selection), and `score` (ordinal ranking)—the model provides calibrated probabilities without outputting text, leading to faster performance and lower costs.
+
+### The Four Primary Use Cases
+The author identifies four specific "jobs" that decision models perform more efficiently than standard chat models:
+
+1.  **Filtering:** Acting as a "gatekeeper" to remove noise before it reaches more expensive models. This includes filtering NSFW content from social media streams, rejecting non-target images (e.g., dog photos in a cat app), or flagging defective AI-generated assets.
+2.  **Routing:** Directing data to the appropriate downstream service. Examples include triaging support tickets to specific departments, routing RAG queries to relevant knowledge bases, or correcting mislabeled language streams in social media feeds.
+3.  **Ranking:** replacing traditional cross-encoder rerankers in RAG pipelines. By scoring candidate chunks in a single pass, the model can surface the most relevant information while bypassing the need for complex, resource-heavy reranking infrastructure.
+4.  **Judging:** Serving as a "judge" to evaluate generated outputs. Instead of asking a LLM to output a JSON verdict on which generation is best, the decision model provides a calibrated score, significantly reducing the cost and latency of evaluating story chapters or character sheets.
+
+### Production Patterns for Efficiency
+To maximize the effectiveness of `gemini-decision-1`, the author recommends five key operational patterns:
+*   **Shared-Context Fan-Out:** Send a single payload with multiple questions to amortize costs; you pay for the input tokens only once.
+*   **Micro-Batching:** Grouping items (e.g., 50 social media posts) into single requests to reduce network roundtrips.
+*   **Compound Probability Scoring:** Mathematically combining multiple model outputs to make decisions based on thresholds (e.g., balancing "quality" vs. "safety" probabilities).
+*   **Safety & Failure Resilience:** Using recursive bisection to isolate problematic inputs that trigger safety filters, ensuring the entire batch isn't discarded.
+*   **Tiered Architecture:** Utilizing the decision model as a lightweight, CPU-based "System 1" front door to prune or sort data before passing it to heavier models.
+
+### Limitations and Conclusion
+The author notes that decision models are **not** universal replacements for generative LLMs. They are unsuitable for open-ended creative tasks, complex multi-step reasoning, or scenarios where prompt injection from untrusted data could bias a score.
+
+Ultimately, the author concludes that moving "judgment-heavy" LLM calls to a specialized decision model allows developers to achieve significant savings and lower latency, provided the tasks remain focused on filtering, routing, ranking, or judging. The article highlights that these integrations are currently available via the Google GenAI SDK and LangChain4j.

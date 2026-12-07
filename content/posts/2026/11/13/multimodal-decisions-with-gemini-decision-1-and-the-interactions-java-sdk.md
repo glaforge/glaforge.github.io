@@ -14,7 +14,7 @@ tags:
 similar:
   - "posts/2026/09/24/multimodal-decision-models-with-diffusiongemma-jev-and-langchain4j.md"
   - "posts/2023/12/13/get-started-with-gemini-in-java.md"
-  - "posts/2026/05/21/managed-agents-with-the-gemini-interactions-java-sdk.md"
+  - "posts/2026/12/07/when-to-use-decision-models-ranking-routing-filtering-judging.md"
 ---
 
 Back in September, I wrote about [Multimodal Decision Models: From DiffusionGemma and Jev to LangChain4j]({{< ref "/posts/2026/09/24/multimodal-decision-models-with-diffusiongemma-jev-and-langchain4j.md" >}}). In that experiment, I deployed Matt Mastracci's `djev` and `DiffusionGemma` on a Cloud Run Blackwell GPU and re-enabled the SigLIP vision encoder so I could classify cat pictures in a single forward pass.

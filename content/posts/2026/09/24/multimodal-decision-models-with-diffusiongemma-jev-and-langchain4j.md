@@ -14,8 +14,8 @@ image: /img/gemma/djev-multimodal-langchain4j.jpg
 
 similar:
   - "posts/2026/11/13/multimodal-decisions-with-gemini-decision-1-and-the-interactions-java-sdk.md"
+  - "posts/2026/12/07/when-to-use-decision-models-ranking-routing-filtering-judging.md"
   - "posts/2026/11/30/reranking-rag-results-with-gemini-decision-1-and-langchain4j.md"
-  - "posts/2025/01/27/an-ai-agent-to-generate-short-scifi-stories.md"
 ---
 
 Most of our conversations around Large Language Models focus on generative chat: you give the model a prompt, and it outputs a sequence of tokens autoregressively.

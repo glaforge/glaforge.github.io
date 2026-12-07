@@ -11,9 +11,9 @@ tags:
   - generative-ai
   - java
 similar:
+  - "posts/2026/12/07/when-to-use-decision-models-ranking-routing-filtering-judging.md"
   - "posts/2026/11/13/multimodal-decisions-with-gemini-decision-1-and-the-interactions-java-sdk.md"
   - "posts/2025/07/14/advanced-rag-using-gemini-and-long-context-for-indexing-rich-documents.md"
-  - "posts/2024/09/05/new-gemini-model-in-langchain4j.md"
 ---
 
 In [Retrieval Augmented Generation]({{< ref "/tags/retrieval-augmented-generation" >}}) pipelines, vector similarity tends to favor chunks with vocabulary similar to the search query.
