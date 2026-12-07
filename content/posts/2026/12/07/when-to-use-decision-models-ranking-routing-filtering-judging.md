@@ -6,7 +6,6 @@ image: /img/gemini/decision-models-use-cases-banner.jpg
 tags:
   - decision-models
   - gemini
-  - gemini-decision-1
   - generative-ai
   - ai-agents
   - java

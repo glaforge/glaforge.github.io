@@ -9,7 +9,6 @@ tags:
   - generative-ai
   - gemini
   - nano-banana
-  - gemini-decision-1
   - decision-models
   - llm-as-a-judge
   - cloud-run
