@@ -1,5 +1,5 @@
 ---
-title: "Nano Banana 3 Transparency and Multi-Layer Decomposition: Building a 4-Layer Parallax Studio in Java"
+title: "Nano Banana 3 Transparency and Multi-Layer Decomposition: Building a 4-Layer Parallax Studio"
 description: "Exploring Nano Banana 3's native RGBA transparency and multi-layer image decomposition through Banana Parallax Studio: a Micronaut 5 + Java 25 app guarded by Gemini Decision 1 and planned by Gemini 4 Hydrogen."
 date: 2026-12-09T13:40:00+01:00
 image: /img/nano-banana/nb3-parallax-pipeline-sketchnote.jpg
@@ -13,9 +13,9 @@ tags:
   - cloud-run
   - interactions-api
 similar:
-  - "posts/2026/12/07/when-to-use-decision-models-ranking-routing-filtering-judging.md"
-  - "posts/2026/11/13/multimodal-decisions-with-gemini-decision-1-and-the-interactions-java-sdk.md"
+  - "posts/2025/09/09/calling-nano-banana-from-java.md"
   - "posts/2026/06/30/creating-images-and-videos-in-java-with-the-new-nano-banana-and-omni-models.md"
+  - "posts/2026/01/30/a-javelit-frontend-for-the-deep-research-agent.md"
 ---
 
 Two features I have been waiting for in image generation models just landed in [**Nano Banana 3**](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) (`gemini-nano-banana-3`): native **RGBA transparency** and **multi-layer decomposition**.

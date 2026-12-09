@@ -1,0 +1,26 @@
+### Summary: Leveraging Nano Banana 3 for Multi-Layered Parallax Generation
+
+The provided article details the development of **Banana Parallax Studio**, a web application built with Micronaut 5 and Java 25 that utilizes the new **Nano Banana 3** (`gemini-nano-banana-3`) model to create interactive, four-layer parallax illustrations. The project demonstrates the model's new native capabilities: **RGBA transparency** and **multi-layer decomposition**.
+
+#### The Pipeline Architecture
+The application employs a sophisticated three-stage orchestration pipeline, managed via the Gemini Interactions API Java SDK, to transform simple user text prompts into complex, layered visual experiences.
+
+1.  **Input Filtering (Gemini Decision 1):** 
+    Before any image generation occurs, the application uses `gemini-decision-1` to act as a security gatekeeper. It performs "noul" (yes/no) checks to block NSFW content, prompt injections (attempts to override system instructions), and nonsensical inputs. This model is chosen for its efficiency, as it provides probabilistic analysis without generating unnecessary tokens.
+
+2.  **Scene Planning (Gemini 4 Hydrogen):** 
+    Raw user prompts (e.g., "bananas surfing in Hawaii") are often too vague for high-quality depth separation. To solve this, `gemini-4-hydrogen` is tasked with converting the user’s idea into a structured `CraftedScenePlan`. This plan includes specific metadata, such as a 16:9 prompt for the master illustration and granular instructions for decomposing the scene into four distinct depth planes—from the far background to the foreground—ensuring visual consistency.
+
+3.  **Generation and Decomposition (Nano Banana 3):** 
+    The core innovation lies here. Nano Banana 3 performs a two-step process:
+    *   **Master Generation:** It creates a composite 16:9 illustration.
+    *   **Layered Decomposition:** It uses the scene plan to output four pixel-registered PNG files. 
+    Crucially, the model handles transparency natively. The background layer remains opaque while the foreground layers are generated with clean alpha channels (RGBA). Furthermore, the model intelligently performs "inpainting," filling in background textures (such as ocean water) in areas where foreground objects have been removed.
+
+#### Technical Implementation
+The application uses **Java 25 virtual threads** to orchestrate these model calls, ensuring high performance. The final output is an interactive web experience where the four layers are stacked. By using browser-based events—such as mouse tracking or mobile device orientation (gyroscope)—the app shifts the layers at different rates to create a realistic 3D parallax effect.
+
+#### Conclusion
+The project serves as a practical showcase for the advancement of image generation models. By shifting the responsibility of layer separation and transparency from brittle, post-processing script-based workflows to native model capabilities, developers can create more immersive, dynamic, and reliable visual content. 
+
+The developer has made the full source code for the **Banana Parallax Studio** available on [GitHub](https://github.com/glaforge/nb3-parallax) for those interested in exploring the implementation of the Java SDK and the multi-model architecture.
