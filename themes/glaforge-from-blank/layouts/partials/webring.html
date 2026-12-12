@@ -1,0 +1,15 @@
+{{- with .File -}}
+{{- with index hugo.Data.webring .Path -}}
+<div class="similar-articles webring-articles">
+    <h3>Articles from friends &amp; colleagues</h3>
+    <ul>
+        {{ range . }}
+        <li>
+            <a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a>
+            <span class="webring-author">by {{ .author }}</span>
+        </li>
+        {{ end }}
+    </ul>
+</div>
+{{- end -}}
+{{- end -}}

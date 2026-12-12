@@ -461,6 +461,20 @@ details > :not(summary) {
   margin-bottom: 0.5rem;
 }
 
+.webring-articles::before {
+  background: linear-gradient(180deg, var(--lightblue), var(--violet));
+}
+
+.similar-articles + .webring-articles {
+  margin-top: -2rem;
+}
+
+.webring-author {
+  font-size: 0.9em;
+  color: #666;
+  margin-left: 0.25rem;
+}
+
 .math-container {
   text-align: center;
   overflow-x: auto;

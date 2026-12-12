@@ -4,7 +4,8 @@
   "description": "Find related articles on my blog.",
   "main": "summarize-and-embed.js",
   "scripts": {
-    "start": "node summarize-and-embed.js"
+    "start": "node summarize-and-embed.js",
+    "webring": "node webring-recommendations.js"
   },
   "keywords": [],
   "author": "",
