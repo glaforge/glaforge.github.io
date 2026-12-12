@@ -79,29 +79,6 @@ async function fetchText(url) {
   }, url);
 }
 
-function decodeHtmlEntities(str) {
-  const named = {
-    "&amp;": "&",
-    "&lt;": "<",
-    "&gt;": ">",
-    "&quot;": '"',
-    "&apos;": "'",
-    "&#39;": "'",
-    "&#x27;": "'",
-    "&nbsp;": " ",
-    "&ndash;": "-",
-    "&mdash;": "-",
-    "&lsquo;": "'",
-    "&rsquo;": "'",
-    "&ldquo;": '"',
-    "&rdquo;": '"',
-  };
-  return str
-    .replace(/&(amp|lt|gt|quot|apos|nbsp|ndash|mdash|lsquo|rsquo|ldquo|rdquo);|&#39;|&#x27;/g, (m) => named[m] ?? m)
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
-}
-
 async function runPool(items, concurrency, worker) {
   const results = new Array(items.length);
   let nextIdx = 0;
@@ -168,26 +145,26 @@ async function parseMeteCatalog() {
 }
 
 async function parseWietseCatalog() {
-  const xml = await fetchText("https://wietsevenema.eu/sitemap.xml");
+  const llmsText = await fetchText("https://wietsevenema.eu/llms.txt");
+  const archiveMatch = llmsText.match(/\[Archive\]\((https:\/\/wietsevenema\.eu\/[^)]+\.md)\)/);
+  const archiveUrl = archiveMatch ? archiveMatch[1] : "https://wietsevenema.eu/archive/index.md";
+  const archiveMd = await fetchText(archiveUrl);
+
   const entries = [];
   const seen = new Set();
-  const regex = /<loc>(https:\/\/wietsevenema\.eu\/blog\/[^<]+)<\/loc>/g;
+  const regex = /^- [^\n]*?\[(.+?)\]\((https:\/\/wietsevenema\.eu\/blog\/([^)]+?)\/index\.md)\)/gm;
   let m;
-  while ((m = regex.exec(xml)) !== null) {
-    const htmlUrl = m[1].trim();
-    if (seen.has(htmlUrl)) continue;
-    seen.add(htmlUrl);
-    const slugPath = htmlUrl
-      .replace(/^https:\/\/wietsevenema\.eu\/blog\//, "")
-      .replace(/\/$/, "")
-      .replace(/\//g, "__");
+  while ((m = regex.exec(archiveMd)) !== null) {
+    const [, title, markdownUrl, relPath] = m;
+    if (seen.has(markdownUrl)) continue;
+    seen.add(markdownUrl);
     entries.push({
-      title: slugPath,
+      title: title.trim(),
       author: "Wietse Venema",
       site: "wietsevenema.eu",
-      markdownUrl: null,
-      htmlUrl,
-      cacheId: `wietse/${slugPath}`,
+      markdownUrl,
+      htmlUrl: markdownUrl.replace(/\/index\.md$/, "/"),
+      cacheId: `wietse/${relPath.replace(/\//g, "__")}`,
     });
   }
   return entries;
@@ -215,32 +192,6 @@ async function parseTomCatalog() {
     });
   }
   return entries;
-}
-
-function extractWietsePost(html, fallbackTitle) {
-  let title = fallbackTitle;
-  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const rawTitle = h1Match?.[1] ?? titleMatch?.[1];
-  if (rawTitle) {
-    title = decodeHtmlEntities(rawTitle.replace(/<[^>]+>/g, " "))
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  const bodyMatch =
-    html.match(/<article[^>]*>([\s\S]*?)<\/article>/i) ||
-    html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
-  const rawBody = bodyMatch?.[1] ?? html;
-
-  const cleaned = rawBody
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
-    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, " ")
-    .replace(/<[^>]+>/g, " ");
-
-  const text = decodeHtmlEntities(cleaned).replace(/\s+/g, " ").trim();
-  return { title, text };
 }
 
 function stripFrontmatter(markdown) {
@@ -289,25 +240,12 @@ async function loadOrBuildColleagueEntry(entry) {
 
   let title = entry.title;
   let url = entry.htmlUrl;
-  let articleText = "";
-
-  if (entry.markdownUrl) {
-    const md = await fetchText(entry.markdownUrl);
-    if (entry.site === "atamel.dev") {
-      const canonicalMatch = md.match(/Canonical:\s*(https:\/\/\S+)/);
-      if (canonicalMatch) {
-        url = canonicalMatch[1].trim();
-      }
-      articleText = md.trim();
-    } else {
-      articleText = stripFrontmatter(md);
-    }
-  } else {
-    const html = await fetchText(entry.htmlUrl);
-    const extracted = extractWietsePost(html, entry.title);
-    title = extracted.title;
-    articleText = extracted.text;
+  const md = await fetchText(entry.markdownUrl);
+  const canonicalMatch = md.match(/Canonical:\s*(https:\/\/\S+)/);
+  if (canonicalMatch) {
+    url = canonicalMatch[1].trim();
   }
+  const articleText = stripFrontmatter(md);
 
   if (!articleText) {
     throw new Error(`Empty article text for ${url}`);
