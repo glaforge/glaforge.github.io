@@ -1,17 +1,17 @@
-<aside>
-	<div class="latest">
-		<div class="left">
-			<h3>LATEST POSTS</h3>
+<aside class="site-discovery" data-pagefind-ignore>
+	<div class="container discovery-grid">
+		<div class="discovery-col">
+			<h3>Latest Posts</h3>
 			<ul>
 				{{ range first 5 (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
 				<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
 				{{ end }}
 			</ul>
 		</div>
-		<div class="right">
-			<h3>LATEST TALKS</h3>
+		<div class="discovery-col">
+			<h3>Latest Talks</h3>
 			<ul>
-				{{ range first 5 (where .Site.RegularPages "Type" "in" "talk") }}
+				{{ range first 5 (where .Site.RegularPages "Type" "in" (slice "talk" "talks")) }}
 				<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
 				{{ end }}
 			</ul>

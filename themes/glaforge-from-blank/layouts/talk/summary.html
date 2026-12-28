@@ -1,16 +1,23 @@
-<article>
-	<h1><a href="{{ .Permalink }}">{{ .Title }}</a></h1>
-	<time datetime="{{ .Date.Format "2006-01-02" }}">📅 {{ .Date.Format "January 2, 2006" }} &mdash; by {{ .Site.Title }}</time>
-	<div class="tags">
-	{{ range .Params.tags }}
-	<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+<article class="studio-card post-card">
+	{{ with .Params.image }}
+	<a href="{{ $.RelPermalink }}" aria-label="{{ $.Title }}">
+		<div class="sketch-plate">
+			<img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" />
+		</div>
+	</a>
 	{{ end }}
+	<div class="post-meta">
+		<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+		<span>·</span>
+		<span>Talk</span>
 	</div>
-	<div>
-		{{ .Summary }}
-		{{ if .Truncated }}
-			<a class="readmore" href="{{ .Permalink }}">Read more...</a>
+	<h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+	<p class="card-excerpt">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 165 }}{{ end }}</p>
+	{{ with .Params.tags }}
+	<div class="tag-list">
+		{{ range first 3 . }}
+		<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
 		{{ end }}
 	</div>
+	{{ end }}
 </article>
-<hr>

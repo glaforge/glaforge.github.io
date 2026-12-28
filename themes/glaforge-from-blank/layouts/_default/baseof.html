@@ -1,20 +1,29 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale | default "en-us" }}">
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<script>
+	try {
+		var s = localStorage.getItem("color-scheme");
+		if (s === "light" || s === "dark") {
+			document.querySelector('meta[name="color-scheme"]').content = s;
+		}
+	} catch (e) {}
+	</script>
+
 	<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TRTJ6XJ3"></script>
 	<script>
 	  window.dataLayer = window.dataLayer || [];
 	  function gtag(){dataLayer.push(arguments);}
 	  gtag('js', new Date());
 	</script>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 
 	{{ if .Params.image }}
 	<meta name="twitter:card" content="summary_large_image"/>
 	<meta name="twitter:image" content="{{ .Params.image | absURL }}"/>
-	<meta name="og:image" content="{{ .Params.image | absURL }}"/>
+	<meta property="og:image" content="{{ .Params.image | absURL }}"/>
 	{{ else }}
 	<meta name="twitter:card" content="summary"/>
 	{{ end }}
@@ -64,9 +73,10 @@
 	<script type="application/ld+json">
 	{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}
 	</script>
+
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Slab:wght@800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/comic-mono@0.0.1/index.css" rel="stylesheet">
 
 	<link rel="stylesheet" href="{{ "css/style.css" | relURL }}?v={{ now.Unix }}">
@@ -78,11 +88,41 @@
 </head>
 <body>
 	<noscript>
-		<p>Machine-readable entry points for AI agents: <a href="{{ "llms.txt" | absURL }}">llms.txt</a> | <a href="{{ "llms-full.txt" | absURL }}">llms-full.txt</a> | <a href="{{ "sitemap.xml" | absURL }}">sitemap.xml</a></p>
+		<p class="sr-only">Machine-readable entry points for AI agents: <a href="{{ "llms.txt" | absURL }}">llms.txt</a> | <a href="{{ "llms-full.txt" | absURL }}">llms-full.txt</a> | <a href="{{ "sitemap.xml" | absURL }}">sitemap.xml</a></p>
 	</noscript>
+	<div class="studio-ribbon" aria-hidden="true"></div>
 	{{ partial "header" . }}
-	<img src="https://pixstat-adh43sr7ba-ew.a.run.app/transparent.gif" class="transparent" referrerpolicy="no-referrer-when-downgrade">
-	{{ block "main" . }}{{ end }}
+	<img src="https://pixstat-adh43sr7ba-ew.a.run.app/transparent.gif" alt="" class="transparent" referrerpolicy="no-referrer-when-downgrade">
+	<div class="site-main-wrapper">
+		{{ block "main" . }}{{ end }}
+	</div>
 	{{ partial "footer" . }}
+
+	<!-- Pagefind Static Search Modal -->
+	<dialog id="searchDialog" class="studio-dialog" closedby="any" aria-label="Search posts and talks" data-pagefind-ignore>
+		<div class="search-modal-box">
+			<div class="search-modal-head">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+				<input id="searchModalInput" class="search-modal-input" type="search" placeholder="Search posts &amp; talks..." autocomplete="off" />
+				<button id="searchCloseBtn" class="search-modal-close" type="button">Esc</button>
+			</div>
+			<div id="searchModalResults" class="search-modal-results" aria-live="polite"></div>
+			<div class="search-modal-foot">
+				<span>Static search powered by Pagefind</span>
+				<span>Click outside or press Esc</span>
+			</div>
+		</div>
+	</dialog>
+
+	<!-- Native Sketchnote & Image Lightbox -->
+	<dialog id="imageLightbox" class="studio-dialog lightbox-dialog" closedby="any" aria-label="Expanded image" data-pagefind-ignore>
+		<div class="lightbox-shell">
+			<button id="lightboxCloseBtn" class="lightbox-close" type="button" aria-label="Close image">✕</button>
+			<img id="lightboxImg" src="" alt="" />
+			<p id="lightboxCaption" class="lightbox-caption" hidden></p>
+		</div>
+	</dialog>
+
+	<script defer src="{{ "js/atelier.js" | relURL }}?v={{ now.Unix }}"></script>
 </body>
 </html>

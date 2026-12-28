@@ -1,31 +1,73 @@
 {{ define "main" }}
-	<main>
-		<article>
-			<h1>{{ .Title }}</h1>
+{{- $allPages := where .Site.RegularPages "Params.hidden" "ne" true -}}
+{{- $yearGroups := $allPages.GroupByDate "2006" -}}
+<main class="container article-shell">
+	<div class="archive-toolbar">
+		<div>
+			<h1 class="article-title" style="margin-top: 0; margin-bottom: 0.4rem;">{{ .Title }}</h1>
+			<p class="featured-excerpt">{{ len $allPages }} posts &amp; talks published across {{ len $yearGroups }} years.</p>
+		</div>
+		<div class="archive-controls">
+			<input id="archiveFilterInput" class="archive-input" type="search" placeholder="Filter titles or tags..." aria-label="Filter archive by title or tag" />
+			<select id="archiveTypeFilter" class="archive-select" aria-label="Filter by content type">
+				<option value="all">All</option>
+				<option value="post">Posts</option>
+				<option value="talk">Talks</option>
+			</select>
+		</div>
+	</div>
 
-			{{/* Group all pages by year in reverse chronological order */}}
-			{{- range (.Site.RegularPages.GroupByDate "2006") -}}
-				{{- if and (gt .Key 1) .Pages -}}
-					<h2>{{ .Key }}</h2>
-					{{- range (.Pages.GroupByDate "January") -}}
-						<h3>{{ .Key }}</h3>
-						<ul>
-							{{- range .Pages -}}
-								{{ if (ne .Params.hidden true) }}
-								<li>
-									<span>{{ .Date.Format "Jan 02" }}</span>
-                                    —
-									<a href="{{ .RelPermalink }}">
-										<span>{{ .Title }}</span>
-									</a>
-								</li>
-								{{ end }}
-							{{- end -}}
-						</ul>
-					{{- end -}}
-				{{- end -}}
+	<div class="year-jump-bar" role="toolbar" aria-label="Filter archive by year">
+		<button type="button" class="year-pill is-active" data-archive-year-pill="all">All years</button>
+		{{- range $yearGroups -}}
+			{{- if and (gt (int .Key) 1) .Pages -}}
+				<button type="button" class="year-pill" data-archive-year-pill="{{ .Key }}">{{ .Key }} ({{ len .Pages }})</button>
 			{{- end -}}
-		</article>
-	</main>
+		{{- end -}}
+	</div>
+
+	{{- range $yearGroups -}}
+		{{- if and (gt (int .Key) 1) .Pages -}}
+		<section class="archive-year-group" data-archive-year-group="{{ .Key }}" id="year-{{ .Key }}">
+			<div class="archive-year-header">
+				<h2>{{ .Key }}</h2>
+				<span class="archive-year-count">{{ len .Pages }} {{ if eq (len .Pages) 1 }}entry{{ else }}entries{{ end }}</span>
+				<div class="archive-year-rule" aria-hidden="true"></div>
+			</div>
+
+			{{- range (.Pages.GroupByDate "January") -}}
+			<div class="archive-month-group" data-archive-month-group>
+				<h3 class="archive-month-title">
+					<span>{{ .Key }}</span>
+					<span class="archive-month-count">{{ len .Pages }}</span>
+				</h3>
+				<div class="note-list">
+					{{- range .Pages -}}
+						{{- $isTalk := or (eq .Type "talk") (eq .Section "talks") -}}
+						{{- $entryType := cond $isTalk "talk" "post" -}}
+						{{- $tagStr := "" -}}
+						{{- with .Params.tags -}}{{- $tagStr = delimit . " " -}}{{- end -}}
+						<div class="archive-entry" data-archive-entry data-entry-type="{{ $entryType }}" data-entry-search="{{ .Title }} {{ $tagStr }}">
+							<div class="archive-entry-left">
+								<span class="archive-date">{{ .Date.Format "Jan 02" }}</span>
+								<a class="archive-entry-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+							</div>
+							<div class="archive-entry-right">
+								<span class="type-badge {{ if $isTalk }}is-talk{{ end }}">{{ $entryType }}</span>
+								{{ with .Params.tags }}
+									{{ range first 2 . }}
+									<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+									{{ end }}
+								{{ end }}
+							</div>
+						</div>
+					{{- end -}}
+				</div>
+			</div>
+			{{- end -}}
+		</section>
+		{{- end -}}
+	{{- end -}}
+</main>
 {{ partial "sidebar.html" . }}
 {{ end }}

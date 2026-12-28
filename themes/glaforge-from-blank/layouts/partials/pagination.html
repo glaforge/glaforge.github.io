@@ -1,17 +1,17 @@
-<div class="pagination">
 {{ if gt .Paginator.TotalPages 1 }}
-{{ if .Paginator.HasPrev }}
-	<a title="first page" href="{{ .Paginator.First.URL }}">|&lt;</a>
-	{{ if ne .Paginator.First.URL .Paginator.Prev.URL }}
-	<a title="previous page" href="{{ .Paginator.Prev.URL }}">&lt;&lt;</a>
+<nav class="pagination" aria-label="Pagination" data-pagefind-ignore>
+	{{ if .Paginator.HasPrev }}
+		<a title="First page" href="{{ .Paginator.First.URL }}">« First</a>
+		{{ if ne .Paginator.First.URL .Paginator.Prev.URL }}
+		<a title="Previous page" href="{{ .Paginator.Prev.URL }}">← Newer</a>
+		{{ end }}
 	{{ end }}
-{{ end }}
-&nbsp;{{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}&nbsp;
-{{ if .Paginator.HasNext }}
-	{{ if ne .Paginator.Last.URL .Paginator.Next.URL }}
-	<a title="next page" href="{{ .Paginator.Next.URL }}">&gt;&gt;</a>
+	<span class="page-indicator">Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}</span>
+	{{ if .Paginator.HasNext }}
+		{{ if ne .Paginator.Last.URL .Paginator.Next.URL }}
+		<a title="Next page" href="{{ .Paginator.Next.URL }}">Older →</a>
+		{{ end }}
+		<a title="Last page" href="{{ .Paginator.Last.URL }}">Last »</a>
 	{{ end }}
-	<a title="last page" href="{{ .Paginator.Last.URL }}">&gt;|</a>
+</nav>
 {{ end }}
-{{ end }}
-</div>

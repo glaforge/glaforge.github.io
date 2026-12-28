@@ -1,14 +1,53 @@
-<header>
-	<div>
-		{{ if .IsHome }}<h1 class="site-title"><a href="{{ .Site.BaseURL }}">❯ {{ .Site.Title }}</a></h1>{{ else }}<a href="{{ .Site.BaseURL }}">❯ {{ .Site.Title }}</a>{{ end }}
+<header class="site-header" data-pagefind-ignore>
+	<div class="container header-inner">
+		<a class="brand" href="{{ "/" | relURL }}">
+			<span class="brand-prompt" aria-hidden="true">❯</span>
+			<span>{{ .Site.Title }}</span>
+		</a>
+
 		{{ with .Site.Menus.main }}
-		<nav>
-			<ul>
-				{{ range . }}
-				<li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
-				{{ end }}
-			</ul>
+		<nav class="site-nav" aria-label="Primary navigation">
+			{{ range . }}
+			{{- $menuPath := strings.TrimSuffix "/" (.URL | relURL) -}}
+			{{- $pagePath := strings.TrimSuffix "/" $.RelPermalink -}}
+			{{- $isCurrent := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (ne $menuPath "") (eq $pagePath $menuPath)) (and (eq .URL "/") (or $.IsHome (eq $.Section "posts"))) (and (eq .URL "/talks") (or (eq $.Section "talks") (eq $.Type "talk"))) -}}
+			<a href="{{ .URL | relURL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Title | default .Name }}</a>
+			{{ end }}
 		</nav>
 		{{ end }}
+
+		<div class="header-actions">
+			<button id="searchTriggerBtn" class="search-trigger" type="button" aria-label="Search posts and talks">
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+				<span class="search-label">Search</span>
+				<kbd>⌘K</kbd>
+			</button>
+
+			<button id="themeToggleBtn" class="icon-btn theme-toggle" type="button" title="Toggle light / dark theme">
+				<span class="icon-sun" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+				</span>
+				<span class="icon-moon" aria-hidden="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+				</span>
+				<span class="sr-only">Switch light or dark theme</span>
+			</button>
+
+			{{ with .Site.Menus.main }}
+			<details class="mobile-menu-details">
+				<summary class="icon-btn" aria-label="Open navigation menu">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+				</summary>
+				<nav class="mobile-nav-panel" aria-label="Mobile navigation">
+					{{ range . }}
+					{{- $menuPath := strings.TrimSuffix "/" (.URL | relURL) -}}
+					{{- $pagePath := strings.TrimSuffix "/" $.RelPermalink -}}
+					{{- $isCurrent := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (ne $menuPath "") (eq $pagePath $menuPath)) (and (eq .URL "/") (or $.IsHome (eq $.Section "posts"))) (and (eq .URL "/talks") (or (eq $.Section "talks") (eq $.Type "talk"))) -}}
+					<a href="{{ .URL | relURL }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .Title | default .Name }}</a>
+					{{ end }}
+				</nav>
+			</details>
+			{{ end }}
+		</div>
 	</div>
 </header>

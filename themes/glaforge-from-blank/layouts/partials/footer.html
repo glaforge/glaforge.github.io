@@ -1,42 +1,34 @@
-<footer>
-  <div class="social">
-    <a href="{{ $.Site.Params.social.twitterURL }}">
-      <img src="/img/icons/twitter-black.svg"
-	  alt="Twitter logo"
-	  width="48px" />
-    </a>
-    <a href="{{ $.Site.Params.social.mastodonURL }}">
-      <img
-        src="/img/icons/mastodon-black.svg"
-        alt="Mastodon logo"
-        width="48px"
-      />
-    <a href="{{ $.Site.Params.social.blueskyURL }}">
-      <img
-        src="/img/icons/bluesky-black.svg"
-        alt="Bluesky logo"
-        width="48px"
-      />
-    </a>
-    <a href="{{ $.Site.Params.social.githubURL }}">
-      <img src="/img/icons/github-black.svg"
-	  alt="Github logo"
-	  width="48px" />
-    </a>
-    <a href="{{ $.Site.Params.social.linkedinURL }}">
-      <img
-        src="/img/icons/linkedin-black.svg"
-        alt="LinkedIn logo"
-        width="48px"
-      />
-    </a>
-    <a href="{{ $.Site.Params.social.speakerdeckURL }}">
-      <img
-        src="/img/icons/speakerdeck-black.svg"
-        alt="SpeakerDeck logo"
-        width="48px"
-      />
-    </a>
-  </div>
-  <p>&copy; {{ now.Year }} <a href="/about">{{ .Site.Title }}</a></p>
+<footer class="site-footer" data-pagefind-ignore>
+	<div class="container footer-inner">
+		<div class="footer-meta">
+			<a href="{{ "/about" | relURL }}">❯ {{ .Site.Title }}</a>
+			<span>·</span>
+			<span>&copy; {{ now.Year }}</span>
+			<span>·</span>
+			<a href="{{ "index.xml" | relURL }}">RSS</a>
+			<span>·</span>
+			<a href="{{ "llms.txt" | relURL }}">llms.txt</a>
+		</div>
+
+		<div class="footer-social">
+			<a href="{{ .Site.Params.social.blueskyURL }}" aria-label="Bluesky">
+				<img src="/img/icons/bluesky-black.svg" alt="" width="18" height="18" />
+			</a>
+			<a href="{{ .Site.Params.social.githubURL }}" aria-label="GitHub">
+				<img src="/img/icons/github-black.svg" alt="" width="18" height="18" />
+			</a>
+			<a href="{{ .Site.Params.social.mastodonURL }}" aria-label="Mastodon">
+				<img src="/img/icons/mastodon-black.svg" alt="" width="18" height="18" />
+			</a>
+			<a href="{{ .Site.Params.social.linkedinURL }}" aria-label="LinkedIn">
+				<img src="/img/icons/linkedin-black.svg" alt="" width="18" height="18" />
+			</a>
+			<a href="{{ .Site.Params.social.speakerdeckURL }}" aria-label="SpeakerDeck">
+				<img src="/img/icons/speakerdeck-black.svg" alt="" width="18" height="18" />
+			</a>
+			<a href="{{ .Site.Params.social.twitterURL }}" aria-label="Twitter / X">
+				<img src="/img/icons/twitter-black.svg" alt="" width="18" height="18" />
+			</a>
+		</div>
+	</div>
 </footer>

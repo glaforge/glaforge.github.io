@@ -1,11 +1,159 @@
 {{ define "main" }}
 	{{- partialCached "day-redirects.html" . -}}
-	<main>
-		{{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
-		{{ range $paginator.Pages }}
-			{{ .Render "summary" }}
+	{{- $posts := where .Site.RegularPages "Type" "in" .Site.Params.mainSections -}}
+	{{- $paginator := .Paginate $posts -}}
+
+	{{ if eq $paginator.PageNumber 1 }}
+	<section class="studio-hero-band">
+		<div class="container studio-hero-inner">
+			<div>
+				<div class="studio-eyebrow">
+					<span aria-hidden="true">✦</span>
+					<span>Notes, code &amp; sketchnotes since 2003</span>
+				</div>
+				<h1 class="studio-hero-title">
+					AI Agents, Generative AI, <span class="marker-highlight">Java &amp; Cloud</span> engineering notes.
+				</h1>
+				<p class="studio-hero-desc">
+					Developer Advocate at Google Cloud, Apache Groovy co-founder, LangChain4j &amp; ADK for Java committer. Practical experiments, benchmarks, and visual explainers.
+				</p>
+			</div>
+			<div class="studio-hero-badges">
+				<a class="meta-chip" href="{{ "index.xml" | relURL }}">RSS</a>
+				<a class="meta-chip" href="{{ "llms.txt" | relURL }}">llms.txt</a>
+			</div>
+		</div>
+	</section>
+	{{ end }}
+
+	<main class="container home-content">
+		{{- $pages := $paginator.Pages -}}
+		{{- $featured := false -}}
+		{{- $rest := $pages -}}
+
+		{{- if and (eq $paginator.PageNumber 1) (gt (len $pages) 0) -}}
+			{{- $first := index $pages 0 -}}
+			{{- if $first.Params.image -}}
+				{{- $featured = $first -}}
+				{{- $rest = after 1 $pages -}}
+			{{- end -}}
+		{{- end -}}
+
+		{{ with $featured }}
+		<article class="studio-card featured-card">
+			<a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+				<div class="sketch-plate">
+					<img src="{{ .Params.image }}" alt="{{ .Title }}" loading="eager" fetchpriority="high" />
+				</div>
+			</a>
+			<div class="featured-body">
+				<div class="post-meta">
+					<span class="badge-latest">Latest</span>
+					<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+					<span>·</span>
+					<span>{{ .ReadingTime }} min read</span>
+				</div>
+				<h2 class="featured-title">
+					<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+				</h2>
+				<p class="featured-excerpt">
+					{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 200 }}{{ end }}
+				</p>
+				{{ with .Params.tags }}
+				<div class="tag-list">
+					{{ range first 4 . }}
+					<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+					{{ end }}
+				</div>
+				{{ end }}
+				<a class="read-link" href="{{ .RelPermalink }}">Read article <span aria-hidden="true">→</span></a>
+			</div>
+		</article>
 		{{ end }}
+
+		{{- $withBanner := slice -}}
+		{{- $textOnly := slice -}}
+		{{- range $rest -}}
+			{{- if .Params.image -}}
+				{{- $withBanner = $withBanner | append . -}}
+			{{- else -}}
+				{{- $textOnly = $textOnly | append . -}}
+			{{- end -}}
+		{{- end -}}
+
+		{{ if gt (len $withBanner) 0 }}
+		<section>
+			<div class="section-header">
+				<h2>{{ if eq $paginator.PageNumber 1 }}Recent Articles{{ else }}Articles — Page {{ $paginator.PageNumber }}{{ end }}</h2>
+				<a href="{{ "/archive" | relURL }}">Browse all years →</a>
+			</div>
+			<div class="post-grid">
+				{{ range $withBanner }}
+				<article class="studio-card post-card">
+					<a href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+						<div class="sketch-plate">
+							<img src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy" />
+						</div>
+					</a>
+					<div class="post-card-body">
+						<div class="post-meta">
+							<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+							<span>·</span>
+							<span>{{ .ReadingTime }} min read</span>
+						</div>
+						<h3 class="card-title">
+							<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+						</h3>
+						<p class="card-excerpt">
+							{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 165 }}{{ end }}
+						</p>
+						{{ with .Params.tags }}
+						<div class="tag-list">
+							{{ range first 3 . }}
+							<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+							{{ end }}
+						</div>
+						{{ end }}
+					</div>
+				</article>
+				{{ end }}
+			</div>
+		</section>
+		{{ end }}
+
+		{{ if gt (len $textOnly) 0 }}
+		<section>
+			<div class="section-header">
+				<h2>{{ if gt (len $withBanner) 0 }}More Notes{{ else if eq $paginator.PageNumber 1 }}Recent Articles{{ else }}Articles — Page {{ $paginator.PageNumber }}{{ end }}</h2>
+				{{ if eq (len $withBanner) 0 }}<a href="{{ "/archive" | relURL }}">Browse all years →</a>{{ end }}
+			</div>
+			<div class="note-list">
+				{{ range $textOnly }}
+				<article class="note-row">
+					<div class="note-row-main">
+						<h3 class="note-row-title">
+							<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+						</h3>
+						<p class="note-row-excerpt">
+							{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 170 }}{{ end }}
+						</p>
+					</div>
+					<div class="note-row-meta">
+						{{ with .Params.tags }}
+							{{ range first 1 . }}
+							<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+							{{ end }}
+						{{ end }}
+						<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+					</div>
+				</article>
+				{{ end }}
+			</div>
+		</section>
+		{{ end }}
+
 		{{ partial "pagination.html" . }}
 	</main>
-{{ partial "sidebar.html" . }}
+
+	{{ partial "sidebar.html" . }}
 {{ end }}

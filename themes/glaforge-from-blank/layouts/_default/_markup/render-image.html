@@ -1,17 +1,17 @@
-{{- $id := .Destination | md5 -}}
 {{- $caption := .Title | default .Text -}}
 <figure>
-  <a href="#img-{{ $id }}">
-    <img src="{{ .Destination | safeURL }}"
-      alt="{{ .Text }}"
-      {{ with .Title}} title="{{ . }}"{{ end }} />
-  </a>
-  <figcaption>{{ $caption | safeHTML }}</figcaption>
+	<button
+		type="button"
+		class="sketch-zoom-btn"
+		data-lightbox-src="{{ .Destination | safeURL }}"
+		data-lightbox-alt="{{ .Text }}"
+		data-lightbox-caption="{{ $caption }}"
+		aria-label="Zoom image: {{ .Text | default "illustration" }}"
+	>
+		<div class="sketch-plate">
+			<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" />
+			<span class="sketch-zoom-badge" aria-hidden="true">⤢ Zoom</span>
+		</div>
+	</button>
+	{{- with $caption }}<figcaption>{{ . | safeHTML }}</figcaption>{{ end -}}
 </figure>
-<div class="lightbox" id="img-{{ $id }}">
-  <a href="#_" class="lightbox-overlay"></a>
-  <img src="{{ .Destination | safeURL }}"
-    alt="{{ .Text }}"
-    {{ with .Title}} title="{{ . }}"{{ end }} />
-  <div class="lightbox-caption">{{ $caption | safeHTML }}</div>
-</div>

@@ -1,17 +1,18 @@
-<div class="prevnext">
-    <div class="prev">
-        {{with .Site.RegularPages.Prev . }}
-        <strong>&#x2190; PREVIOUS</strong>
-        <br>
-        <a href="{{.RelPermalink}}">{{.Title}}</a>
-        {{end}}
-    </div>
-    <div class="next">
-        {{with .Site.RegularPages.Next . }}
-        <strong>NEXT &#x2192;</strong>
-        <br>
-        <a href="{{.RelPermalink}}">{{.Title}}</a>
-        {{end}}
-    </div>
-    <br>
-</div>
+<nav class="prevnext" aria-label="Adjacent articles" data-pagefind-ignore>
+	<div>
+		{{ with .Site.RegularPages.Prev . }}
+		<a class="prevnext-card" href="{{ .RelPermalink }}">
+			<span class="prevnext-label">← Older</span>
+			<span class="prevnext-title">{{ .Title }}</span>
+		</a>
+		{{ end }}
+	</div>
+	<div>
+		{{ with .Site.RegularPages.Next . }}
+		<a class="prevnext-card is-next" href="{{ .RelPermalink }}">
+			<span class="prevnext-label">Newer →</span>
+			<span class="prevnext-title">{{ .Title }}</span>
+		</a>
+		{{ end }}
+	</div>
+</nav>

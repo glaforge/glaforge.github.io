@@ -1,46 +1,106 @@
 {{ define "main" }}
-	<main
-	>
-		<article>
-			<h1>{{ .Title }}</h1>
-			{{ if ne .Title "About"}}
-			<time datetime="{{ .Date.Format "2006-01-02" }}">📅 {{ .Date.Format "January 2, 2006" }} &mdash; by {{ .Site.Title }}</time>
-			{{ end }}
-			<div class="tags">
-				{{ range .Params.tags }}
-				<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+{{- $isAbout := eq .Title "About" -}}
+{{- $hasToc := and (not $isAbout) (in .TableOfContents "<li>") -}}
+{{- $hasSimilar := .Params.similar -}}
+{{- $hasWebring := false -}}
+{{- with .File -}}
+	{{- with index hugo.Data.webring .Path -}}
+		{{- $hasWebring = true -}}
+	{{- end -}}
+{{- end -}}
+
+<main class="container article-shell">
+	<article {{ if not $isAbout }}data-pagefind-body{{ end }}>
+		<header class="article-header">
+			{{ if not $isAbout }}
+			<div class="post-meta">
+				<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+				<span>·</span>
+				<span>{{ .Site.Title }}</span>
+				<span>·</span>
+				<span class="badge-readtime">{{ .ReadingTime }} min read</span>
+				{{ with .OutputFormats.Get "markDown" }}
+				<span>·</span>
+				<a href="{{ .RelPermalink }}" title="View clean Markdown source">Markdown (.md)</a>
 				{{ end }}
 			</div>
+			{{ end }}
+
+			<h1 class="article-title">{{ .Title }}</h1>
+
+			{{ with .Params.tags }}
+			<div class="tag-list">
+				{{ range . }}
+				<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+				{{ end }}
+			</div>
+			{{ end }}
+
 			{{ with .Params.Canonical }}
-			<div class="canonical">
-				Originally published at: <br>
-				<a href="{{ . }}">{{ . }}</a>
+			<div class="canonical-notice">
+				Originally published at <a href="{{ . }}">{{ . }}</a>
 			</div>
 			{{ end }}
-			{{ with .Params.image }}
-			{{- $id := . | md5 -}}
-			{{- $caption := $.Params.caption -}}
-			<figure>
-				<a href="#img-{{ $id }}">
-					<img src="{{ . }}" alt="{{ $.Title }}"/>
-				</a>
-				{{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-			</figure>
-			<div class="lightbox" id="img-{{ $id }}">
-				<a href="#_" class="lightbox-overlay"></a>
-				<img src="{{ . }}" alt="{{ $.Title }}"/>
-				{{ with $caption }}<div class="lightbox-caption">{{ . }}</div>{{ end }}
+		</header>
+
+		{{ with .Params.image }}
+		<figure class="article-banner">
+			<button
+				type="button"
+				class="sketch-zoom-btn"
+				data-lightbox-src="{{ . }}"
+				data-lightbox-alt="{{ $.Title }}"
+				data-lightbox-caption="{{ $.Params.caption | default $.Title }}"
+				aria-label="Expand banner illustration"
+			>
+				<div class="sketch-plate">
+					<img src="{{ . }}" alt="{{ $.Title }}" fetchpriority="high" />
+					<span class="sketch-zoom-badge" aria-hidden="true">⤢ Click to zoom</span>
+				</div>
+			</button>
+			{{ with $.Params.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+		</figure>
+		{{ end }}
+
+		{{ if $hasToc }}
+		<details class="toc-mobile" data-pagefind-ignore>
+			<summary>On this page</summary>
+			{{ .TableOfContents }}
+		</details>
+		{{ end }}
+
+		<div class="article-grid {{ if $hasToc }}has-toc{{ else }}is-single-col{{ end }}">
+			<div class="article-body-col">
+				<div class="prose">
+					{{ .Content }}
+				</div>
+
+				{{ if not $isAbout }}
+					{{ if or $hasSimilar $hasWebring }}
+					<div class="article-extras {{ if and $hasSimilar $hasWebring }}has-both{{ end }}">
+						{{ partial "related.html" . }}
+						{{ partial "webring.html" . }}
+					</div>
+					{{ end }}
+					{{ partial "prevnext.html" . }}
+				{{ end }}
 			</div>
+
+			{{ if $hasToc }}
+			<aside class="toc-desktop" aria-label="Table of contents" data-pagefind-ignore>
+				<div class="toc-heading">On this page</div>
+				{{ .TableOfContents }}
+				{{ with .OutputFormats.Get "markDown" }}
+				<div class="toc-agent-box">
+					<strong>Agent-ready</strong>
+					Read the raw <a href="{{ .RelPermalink }}">.md twin</a> or browse <a href="{{ "llms.txt" | relURL }}">llms.txt</a>.
+				</div>
+				{{ end }}
+			</aside>
 			{{ end }}
-			<div>
-				{{ .Content }}
-			</div>
-			{{ if ne .Title "About"}}
-			{{ partial "related.html" . }}
-			{{ partial "webring.html" . }}
-			{{ partial "prevnext.html" . }}
-			{{ end }}
-		</article>
-	</main>
+		</div>
+	</article>
+</main>
+
 {{ partial "sidebar.html" . }}
 {{ end }}

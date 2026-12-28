@@ -1,35 +1,72 @@
 {{ define "main" }}
-	<main >
-		<article>
-			<h1>{{ .Title }}</h1>
-			<time datetime="{{ .Date.Format "2006-01-02T" }}">📅 {{ .Date.Format "January 2, 2006" }} &mdash; by {{ .Site.Title }}</time>
-			<div class="tags">
-				{{ range .Params.tags }}
-				<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+{{- $hasToc := in .TableOfContents "<li>" -}}
+<main class="container article-shell">
+	<article data-pagefind-body>
+		<header class="article-header">
+			<div class="post-meta">
+				<span class="type-badge is-talk">Talk</span>
+				<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+				<span>·</span>
+				<span>{{ .Site.Title }}</span>
+				{{ with .OutputFormats.Get "markDown" }}
+				<span>·</span>
+				<a href="{{ .RelPermalink }}" title="View clean Markdown source">Markdown (.md)</a>
 				{{ end }}
 			</div>
-			{{ with .Params.image }}
-			{{- $id := . | md5 -}}
-			{{- $caption := $.Params.caption -}}
-			<figure>
-				<a href="#img-{{ $id }}">
-					<img src="{{ . }}" alt="{{ $.Title }}"/>
-				</a>
-				{{ with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
-			</figure>
-			<div class="lightbox" id="img-{{ $id }}">
-				<a href="#_" class="lightbox-overlay"></a>
-				<img src="{{ . }}" alt="{{ $.Title }}"/>
-				{{ with $caption }}<div class="lightbox-caption">{{ . }}</div>{{ end }}
+
+			<h1 class="article-title">{{ .Title }}</h1>
+
+			{{ with .Params.tags }}
+			<div class="tag-list">
+				{{ range . }}
+				<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+				{{ end }}
 			</div>
 			{{ end }}
-			<div>
-				{{ .Content }}
+		</header>
+
+		{{ with .Params.image }}
+		<figure class="article-banner">
+			<button
+				type="button"
+				class="sketch-zoom-btn"
+				data-lightbox-src="{{ . }}"
+				data-lightbox-alt="{{ $.Title }}"
+				data-lightbox-caption="{{ $.Params.caption | default $.Title }}"
+				aria-label="Expand talk illustration"
+			>
+				<div class="sketch-plate">
+					<img src="{{ . }}" alt="{{ $.Title }}" fetchpriority="high" />
+					<span class="sketch-zoom-badge" aria-hidden="true">⤢ Click to zoom</span>
+				</div>
+			</button>
+			{{ with $.Params.caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+		</figure>
+		{{ end }}
+
+		{{ if $hasToc }}
+		<details class="toc-mobile" data-pagefind-ignore>
+			<summary>On this page</summary>
+			{{ .TableOfContents }}
+		</details>
+		{{ end }}
+
+		<div class="article-grid {{ if $hasToc }}has-toc{{ else }}is-single-col{{ end }}">
+			<div class="article-body-col">
+				<div class="prose">
+					{{ .Content }}
+				</div>
+				{{ partial "prevnext.html" . }}
 			</div>
-			{{ if ne .Title "About"}}
-			{{ partial "prevnext.html" . }}
+
+			{{ if $hasToc }}
+			<aside class="toc-desktop" aria-label="Table of contents" data-pagefind-ignore>
+				<div class="toc-heading">On this page</div>
+				{{ .TableOfContents }}
+			</aside>
 			{{ end }}
-		</article>
-	</main>
+		</div>
+	</article>
+</main>
 {{ partial "sidebar.html" . }}
 {{ end }}

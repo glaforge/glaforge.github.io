@@ -1,16 +1,59 @@
 {{ define "main" }}
-	<main>
-		{{ if or .Title .Content }}
+<main class="container home-content">
+	<header class="archive-toolbar" style="margin-bottom: 0;">
 		<div>
-			{{ with .Title }}<h1>{{ . }}</h1>{{ end }}
-			{{ with .Content }}<div>{{ . }}</div>{{ end }}
+			<h1 class="article-title" style="margin-top: 0; margin-bottom: 0.4rem;">{{ .Title | default "Conference Talks & Meetups" }}</h1>
+			<p class="featured-excerpt">Slides, video recordings, and session notes from conferences and developer meetups.</p>
 		</div>
-		{{ end }}
+		<div class="studio-hero-badges">
+			<a class="meta-chip" href="{{ .Site.Params.social.speakerdeckURL }}" target="_blank" rel="noopener">SpeakerDeck ↗</a>
+		</div>
+	</header>
 
-		{{ range .Paginator.Pages }}
-			{{ .Render "summary" }}
+	<div class="post-grid">
+		{{ range $idx, $page := .Paginator.Pages }}
+			{{- $tints := slice "" "tint-blue" "tint-mint" "tint-yellow" -}}
+			{{- $tint := index $tints (mod $idx 4) -}}
+			<article class="studio-card post-card">
+				{{ if $page.Params.image }}
+				<a href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">
+					<div class="sketch-plate">
+						<img src="{{ $page.Params.image }}" alt="{{ $page.Title }}" loading="lazy" />
+					</div>
+				</a>
+				{{ else }}
+				<a href="{{ $page.RelPermalink }}" style="text-decoration: none;">
+					<div class="talk-fallback-plate {{ $tint }}">
+						<span class="talk-fallback-kicker">Conference Talk · {{ $page.Date.Format "2006" }}</span>
+						<div class="talk-fallback-heading">{{ $page.Title }}</div>
+						<span class="talk-fallback-kicker">{{ with $page.Params.tags }}{{ delimit (first 3 .) " · " }}{{ end }}</span>
+					</div>
+				</a>
+				{{ end }}
+
+				<div class="post-card-body">
+					<div class="post-meta">
+						<time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
+						<span>·</span>
+						<span>Talk</span>
+					</div>
+					<h2 class="card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+					<p class="card-excerpt">
+						{{ with $page.Description }}{{ . }}{{ else }}{{ $page.Summary | plainify | truncate 165 }}{{ end }}
+					</p>
+					{{ with $page.Params.tags }}
+					<div class="tag-list">
+						{{ range first 3 . }}
+						<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+						{{ end }}
+					</div>
+					{{ end }}
+				</div>
+			</article>
 		{{ end }}
-		{{ partial "pagination.html" . }}
-	</main>
+	</div>
+
+	{{ partial "pagination.html" . }}
+</main>
 {{ partial "sidebar.html" . }}
 {{ end }}

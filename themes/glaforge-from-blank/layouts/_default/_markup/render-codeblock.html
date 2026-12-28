@@ -1,0 +1,9 @@
+{{- $lang := .Type | default "text" -}}
+<div class="code-shell">
+	<div class="code-header">
+		<span class="code-lang">{{ $lang }}</span>
+		<button type="button" class="code-copy-btn" aria-label="Copy code to clipboard">Copy</button>
+	</div>
+	{{- $result := transform.HighlightCodeBlock . -}}
+	{{- $result.Wrapped -}}
+</div>

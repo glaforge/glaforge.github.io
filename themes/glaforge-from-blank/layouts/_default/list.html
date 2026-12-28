@@ -1,16 +1,55 @@
 {{ define "main" }}
-	<main>
-		{{ if or .Title .Content }}
-		<div>
-			{{ with .Title }}<h1>{{ . }}</h1>{{ end }}
-			{{ with .Content }}<div>{{ . }}</div>{{ end }}
+<main class="container home-content">
+	{{ if or .Title .Content }}
+	<header>
+		<div class="post-meta" style="margin-bottom: 0.4rem;">
+			<span>{{ .Paginator.TotalNumberOfElements }} {{ if eq .Paginator.TotalNumberOfElements 1 }}entry{{ else }}entries{{ end }}</span>
 		</div>
-		{{ end }}
+		{{ with .Title }}<h1 class="article-title" style="margin-top: 0;">{{ . }}</h1>{{ end }}
+		{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+	</header>
+	{{ end }}
 
-		{{ range .Paginator.Pages }}
+	{{- $withBanner := slice -}}
+	{{- $textOnly := slice -}}
+	{{- range .Paginator.Pages -}}
+		{{- if .Params.image -}}
+			{{- $withBanner = $withBanner | append . -}}
+		{{- else -}}
+			{{- $textOnly = $textOnly | append . -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{ if gt (len $withBanner) 0 }}
+	<div class="post-grid">
+		{{ range $withBanner }}
 			{{ .Render "summary" }}
 		{{ end }}
-		{{ partial "pagination.html" . }}
-	</main>
+	</div>
+	{{ end }}
+
+	{{ if gt (len $textOnly) 0 }}
+	<div class="note-list">
+		{{ range $textOnly }}
+		<article class="note-row">
+			<div class="note-row-main">
+				<h2 class="note-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+				<p class="note-row-excerpt">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 170 }}{{ end }}</p>
+			</div>
+			<div class="note-row-meta">
+				{{ with .Params.tags }}
+					{{ range first 1 . }}
+					<a class="tag-pill" href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+					{{ end }}
+				{{ end }}
+				<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+			</div>
+		</article>
+		{{ end }}
+	</div>
+	{{ end }}
+
+	{{ partial "pagination.html" . }}
+</main>
 {{ partial "sidebar.html" . }}
 {{ end }}
