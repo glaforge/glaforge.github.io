@@ -617,7 +617,7 @@ hr {
   transition: border-color 160ms ease, transform 160ms ease;
 }
 
-.studio-card:hover {
+.studio-card:not(.extra-card):hover {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border-hairline));
 }
 
