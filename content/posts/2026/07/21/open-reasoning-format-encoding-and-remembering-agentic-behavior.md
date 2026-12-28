@@ -10,6 +10,7 @@ tags:
 - antigravity
 
 similar:
+  - "posts/2026/12/18/evaluating-open-reasoning-format-with-harbor.md"
   - "posts/2026/07/01/of-skills-and-loops-with-ai-assistance.md"
 ---
 

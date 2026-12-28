@@ -5,8 +5,8 @@ tags: [groovy, groovy-weekly]
 
 similar:
   - "posts/2014/11/25/groovy-weekly-46.md"
-  - "posts/2014/12/02/groovy-weekly-47.md"
   - "posts/2014/09/23/groovy-weekly-37.md"
+  - "posts/2014/12/02/groovy-weekly-47.md"
 description: "Explore Groovy's cutting-edge recognition, major releases like GroovyServ 1.0 & Gaiden, GrooScript demos, and upcoming Groovy 2.4 features."
 ---
 

@@ -5,8 +5,8 @@ tags: [groovy, groovy-weekly]
 
 similar:
   - "posts/2014/09/23/groovy-weekly-37.md"
-  - "posts/2014/12/16/groovy-weekly-49.md"
   - "posts/2014/03/25/groovy-weekly-14.md"
+  - "posts/2014/12/16/groovy-weekly-49.md"
 description: "Discover the latest Groovy news, including Devoxx presentations, GR8Conf CFP, Gradle releases, and deep-dive articles on Groovy and Grails."
 ---
 

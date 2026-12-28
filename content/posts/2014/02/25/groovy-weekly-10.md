@@ -5,8 +5,8 @@ tags: [groovy, groovy-weekly]
 
 similar:
   - "posts/2014/01/28/groovy-weekly-6.md"
-  - "posts/2014/06/24/groovy-weekly-27.md"
   - "posts/2015/07/08/groovy-weekly-73.md"
+  - "posts/2014/06/24/groovy-weekly-27.md"
 description: "Explore the latest Groovy ecosystem news, from new releases and tutorials to GSoC acceptance and opportunities for student contributors."
 ---
 

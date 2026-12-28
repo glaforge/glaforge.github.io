@@ -6,7 +6,7 @@ tags: [conference, groovy]
 similar:
   - "posts/2016/09/14/javaone-2016-sessions.md"
   - "posts/2014/06/20/groovy-related-talks-at-javaone-2014.md"
-  - "posts/2007/05/01/g2one-the-groovy-and-grails-meetup-at-javaone.md"
+  - "posts/2006/03/20/scripting-at-javaone-2006.md"
 description: "Explore a curated list of exciting Groovy, Grails, and Griffon sessions at JavaOne 2012, covering new features, ecosystem insights, and more."
 ---
 

@@ -4,8 +4,8 @@ date: 2015-07-08T00:00:00.000+02:00
 tags: [groovy, groovy-weekly]
 
 similar:
-  - "posts/2015/09/01/groovy-weekly-76.md"
   - "posts/2015/08/15/groovy-weekly-75.md"
+  - "posts/2015/09/01/groovy-weekly-76.md"
   - "posts/2015/02/10/groovy-weekly-57.md"
 description: "Discover the latest Groovy ecosystem updates, featuring 4.5M downloads, the new Groovy in Action, and releases for Grails 3, Gradle 2.5, and Vert.x 3."
 ---

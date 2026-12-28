@@ -8,7 +8,7 @@ tags:
 similar:
   - "posts/2016/09/14/javaone-2016-sessions.md"
   - "posts/2017/06/13/a-year-as-a-google-cloud-developer-advocate.md"
-  - "posts/2019/01/11/interview-infoq-en-francais-sur-les-microservices-sur-google-cloud-platform.md"
+  - "posts/2017/07/18/scale-an-openapi-based-web-api-with-cloud-endpoints.md"
 description: "Discover the top Google Cloud Next sessions hand-picked by an expert, covering essential topics like compute choices, serverless trends, and API management."
 ---
 
